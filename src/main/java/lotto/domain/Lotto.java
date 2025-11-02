@@ -43,4 +43,10 @@ public class Lotto {
                 .filter(winningNumbers::contains)
                 .count();
     }
+
+    public List<Integer> getNumbers() {
+        return numbers.stream()
+                .sorted()
+                .toList();
+    }
 }
