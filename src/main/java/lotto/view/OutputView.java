@@ -44,23 +44,17 @@ public class OutputView {
 
     private void printRank(LottoRank rank, Map<LottoRank, Integer> statistics) {
         int count = statistics.getOrDefault(rank, 0);
+        String message = createRankMessage(rank, count);
+        System.out.println(message);
+    }
+
+    private String createRankMessage(LottoRank rank, int count) {
         String formattedMoney = MONEY_FORMAT.format(rank.getPrizeMoney());
 
         if (rank.isBonusMatch()) {
-            System.out.println(String.format(
-                    RANK_FORMAT_WITH_BONUS,
-                    rank.getMatchCount(),
-                    formattedMoney,
-                    count
-            ));
-            return;
+            return String.format(RANK_FORMAT_WITH_BONUS, rank.getMatchCount(), formattedMoney, count);
         }
-        System.out.println(String.format(
-                RANK_FORMAT_WITHOUT_BONUS,
-                rank.getMatchCount(),
-                formattedMoney,
-                count
-        ));
+        return String.format(RANK_FORMAT_WITHOUT_BONUS, rank.getMatchCount(), formattedMoney, count);
     }
 
     private void printProfitRate(double profitRate) {
