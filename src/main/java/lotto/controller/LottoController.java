@@ -53,8 +53,9 @@ public class LottoController {
         while (true) {
             try {
                 List<Integer> numbers = inputView.readWinningNumbers();
+                Lotto winningLotto = new Lotto(numbers);
                 int bonusNumber = inputView.readBonusNumber();
-                return new WinningNumbers(numbers, bonusNumber);
+                return new WinningNumbers(winningLotto, bonusNumber);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }

@@ -24,7 +24,8 @@ class LottoStatisticsServiceTest {
                 new Lotto(List.of(1, 2, 3, 4, 5, 7)),   // 5개 일치
                 new Lotto(List.of(1, 2, 3, 4, 8, 9))    // 4개 일치
         );
-        WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6), 10);
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        WinningNumbers winningNumbers = new WinningNumbers(winningLotto, 10);
 
         // when
         Map<LottoRank, Integer> statistics = statisticsService.calculateStatistics(lottos, winningNumbers);
@@ -43,7 +44,8 @@ class LottoStatisticsServiceTest {
                 new Lotto(List.of(7, 8, 9, 10, 11, 12)),
                 new Lotto(List.of(13, 14, 15, 16, 17, 18))
         );
-        WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6), 10);
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        WinningNumbers winningNumbers = new WinningNumbers(winningLotto, 10);
 
         // when
         Map<LottoRank, Integer> statistics = statisticsService.calculateStatistics(lottos, winningNumbers);
@@ -59,7 +61,8 @@ class LottoStatisticsServiceTest {
         List<Lotto> lottos = List.of(
                 new Lotto(List.of(1, 2, 3, 4, 5, 10))  // 5개 일치 + 보너스 일치
         );
-        WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6), 10);
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        WinningNumbers winningNumbers = new WinningNumbers(winningLotto, 10);
 
         // when
         Map<LottoRank, Integer> statistics = statisticsService.calculateStatistics(lottos, winningNumbers);
