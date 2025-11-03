@@ -6,10 +6,10 @@ import lotto.domain.PurchaseAmount;
 import lotto.domain.WinningNumbers;
 import lotto.dto.LottoResponse;
 import lotto.service.LottoGeneratorService;
+import lotto.service.LottoStatisticsService;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -17,11 +17,13 @@ public class LottoController {
     private final InputView inputView;
     private final OutputView outputView;
     private final LottoGeneratorService generatorService;
+    private final LottoStatisticsService statisticsService;
 
     public LottoController() {
         this.inputView = new InputView();
         this.outputView = new OutputView();
         this.generatorService = new LottoGeneratorService();
+        this.statisticsService = new LottoStatisticsService();
     }
 
     public void run() {
@@ -30,8 +32,8 @@ public class LottoController {
         outputView.printLottos(LottoResponse.from(lottos));
 
         WinningNumbers winningNumbers = readWinningNumbers();
-        Map<LottoRank, Integer> statistics = calculateStatistics(lottos, winningNumbers);
-        double profitRate = calculateProfitRate(purchaseAmount, statistics);
+        Map<LottoRank, Integer> statistics = statisticsService.calculateStatistics(lottos, winningNumbers);
+        double profitRate = statisticsService.calculateProfitRate(purchaseAmount, statistics);
 
         outputView.printStatistics(statistics, profitRate);
     }
@@ -57,25 +59,5 @@ public class LottoController {
                 System.out.println(e.getMessage());
             }
         }
-    }
-
-    private Map<LottoRank, Integer> calculateStatistics(List<Lotto> lottos, WinningNumbers winningNumbers) {
-        Map<LottoRank, Integer> statistics = new HashMap<>();
-        for (Lotto lotto : lottos) {
-            LottoRank rank = winningNumbers.match(lotto);
-            statistics.put(rank, statistics.getOrDefault(rank, 0) + 1);
-        }
-        return statistics;
-    }
-
-    private double calculateProfitRate(PurchaseAmount purchaseAmount, Map<LottoRank, Integer> statistics) {
-        int totalPrizeMoney = calculateTotalPrizeMoney(statistics);
-        return (double) totalPrizeMoney / purchaseAmount.getAmount() * 100;
-    }
-
-    private int calculateTotalPrizeMoney(Map<LottoRank, Integer> statistics) {
-        return statistics.entrySet().stream()
-                .mapToInt(entry -> entry.getKey().getPrizeMoney() * entry.getValue())
-                .sum();
     }
 }
