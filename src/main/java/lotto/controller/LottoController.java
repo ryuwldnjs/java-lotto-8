@@ -5,7 +5,6 @@ import lotto.domain.LottoRank;
 import lotto.domain.WinningNumbers;
 import lotto.dto.LottoResponse;
 import lotto.service.LottoGeneratorService;
-import lotto.util.InputParser;
 import lotto.util.InputValidator;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -40,8 +39,7 @@ public class LottoController {
     private int readPurchaseAmount() {
         while (true) {
             try {
-                String input = inputView.readPurchaseAmount();
-                int amount = InputParser.parseInteger(input, "[ERROR] 구입 금액은 숫자여야 합니다.");
+                int amount = inputView.readPurchaseAmount();
                 InputValidator.validate(amount);
                 return amount;
             } catch (IllegalArgumentException e) {
@@ -53,12 +51,8 @@ public class LottoController {
     private WinningNumbers readWinningNumbers() {
         while (true) {
             try {
-                String numbersInput = inputView.readWinningNumbers();
-                List<Integer> numbers = InputParser.parseIntegers(numbersInput, "[ERROR] 로또 번호는 숫자여야 합니다.");
-
-                String bonusInput = inputView.readBonusNumber();
-                int bonusNumber = InputParser.parseInteger(bonusInput, "[ERROR] 보너스 번호는 숫자여야 합니다.");
-
+                List<Integer> numbers = inputView.readWinningNumbers();
+                int bonusNumber = inputView.readBonusNumber();
                 return new WinningNumbers(numbers, bonusNumber);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
