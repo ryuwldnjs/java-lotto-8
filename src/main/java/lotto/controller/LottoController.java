@@ -2,10 +2,10 @@ package lotto.controller;
 
 import lotto.domain.Lotto;
 import lotto.domain.LottoRank;
+import lotto.domain.PurchaseAmount;
 import lotto.domain.WinningNumbers;
 import lotto.dto.LottoResponse;
 import lotto.service.LottoGeneratorService;
-import lotto.util.InputValidator;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -25,7 +25,7 @@ public class LottoController {
     }
 
     public void run() {
-        int purchaseAmount = readPurchaseAmount();
+        PurchaseAmount purchaseAmount = readPurchaseAmount();
         List<Lotto> lottos = generatorService.generate(purchaseAmount);
         outputView.printLottos(convertToResponses(lottos));
 
@@ -36,12 +36,11 @@ public class LottoController {
         outputView.printStatistics(statistics, profitRate);
     }
 
-    private int readPurchaseAmount() {
+    private PurchaseAmount readPurchaseAmount() {
         while (true) {
             try {
                 int amount = inputView.readPurchaseAmount();
-                InputValidator.validate(amount);
-                return amount;
+                return new PurchaseAmount(amount);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
@@ -75,9 +74,9 @@ public class LottoController {
         return statistics;
     }
 
-    private double calculateProfitRate(int purchaseAmount, Map<LottoRank, Integer> statistics) {
+    private double calculateProfitRate(PurchaseAmount purchaseAmount, Map<LottoRank, Integer> statistics) {
         int totalPrizeMoney = calculateTotalPrizeMoney(statistics);
-        return (double) totalPrizeMoney / purchaseAmount * 100;
+        return (double) totalPrizeMoney / purchaseAmount.getAmount() * 100;
     }
 
     private int calculateTotalPrizeMoney(Map<LottoRank, Integer> statistics) {

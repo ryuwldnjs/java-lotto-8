@@ -1,6 +1,7 @@
 package lotto.service;
 
 import lotto.domain.Lotto;
+import lotto.domain.PurchaseAmount;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -13,7 +14,7 @@ class LottoGeneratorServiceTest {
     @Test
     void 구입_금액에_따라_로또를_생성한다() {
         LottoGeneratorService service = new LottoGeneratorService();
-        int purchaseAmount = 3000;
+        PurchaseAmount purchaseAmount = new PurchaseAmount(3000);
 
         List<Lotto> lottos = service.generate(purchaseAmount);
 
@@ -24,7 +25,7 @@ class LottoGeneratorServiceTest {
     @Test
     void 생성된_로또는_6개의_번호를_가진다() {
         LottoGeneratorService service = new LottoGeneratorService();
-        int purchaseAmount = 1000;
+        PurchaseAmount purchaseAmount = new PurchaseAmount(1000);
 
         List<Lotto> lottos = service.generate(purchaseAmount);
 
