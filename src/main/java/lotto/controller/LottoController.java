@@ -19,11 +19,22 @@ public class LottoController {
     private final LottoGeneratorService generatorService;
     private final LottoStatisticsService statisticsService;
 
-    public LottoController() {
-        this.inputView = new InputView();
-        this.outputView = new OutputView();
-        this.generatorService = new LottoGeneratorService();
-        this.statisticsService = new LottoStatisticsService();
+    public LottoController(InputView inputView, OutputView outputView,
+                            LottoGeneratorService generatorService,
+                            LottoStatisticsService statisticsService) {
+        this.inputView = inputView;
+        this.outputView = outputView;
+        this.generatorService = generatorService;
+        this.statisticsService = statisticsService;
+    }
+
+    public static LottoController create() {
+        return new LottoController(
+                new InputView(),
+                new OutputView(),
+                new LottoGeneratorService(),
+                new LottoStatisticsService()
+        );
     }
 
     public void run() {
