@@ -63,3 +63,50 @@
 - 총 수익률을 계산하여 출력한다.
   - 수익률 = (총 당첨 금액 / 구입 금액) × 100
   - 소수점 둘째 자리에서 반올림
+
+## 패키지 구조
+
+```
+lotto/
+├── Application.java          # 메인 엔트리포인트
+├── controller/               # 흐름 제어
+│   └── LottoController      # 전체 게임 흐름 orchestration
+├── domain/                   # 도메인 모델 (비즈니스 로직)
+│   ├── Lotto               # 로또 번호 (6개, 1~45, 중복 없음)
+│   ├── LottoRank           # 당첨 등수 enum (1~5등, 꽝)
+│   ├── PurchaseAmount      # 구입 금액 (1,000원 단위)
+│   └── WinningNumbers      # 당첨 번호 + 보너스 번호
+├── service/                  # 비즈니스 서비스
+│   ├── LottoGeneratorService   # 로또 발행
+│   └── LottoStatisticsService  # 당첨 통계 및 수익률 계산
+├── view/                     # 입출력 (UI 로직)
+│   ├── InputView           # 사용자 입력
+│   └── OutputView          # 결과 출력
+├── util/                     # 유틸리티
+│   └── InputParser         # 입력값 파싱 (숫자, 쉼표 구분)
+└── dto/                      # 데이터 전송 객체
+    └── LottoResponse       # 로또 번호 응답 DTO
+```
+
+## 핵심 설계
+
+### 검증 흐름
+1. **구입 금액**: `InputView` → `InputParser` → `PurchaseAmount` 생성자
+2. **당첨 번호**: `InputView` → `InputParser` → `Lotto` 생성자 → `WinningNumbers` 생성자
+3. **보너스 번호**: `InputView` → `InputParser` → `WinningNumbers` 생성자
+
+### 객체 협력
+```
+Controller
+  ↓
+InputView → Parser → Domain Models (검증)
+  ↓
+Service (Generator, Statistics)
+  ↓
+OutputView
+```
+
+### 예외 처리
+- 모든 검증은 도메인 객체 생성자에서 수행
+- `IllegalArgumentException` 발생 시 Controller에서 catch
+- 해당 입력 단계부터 재시도
