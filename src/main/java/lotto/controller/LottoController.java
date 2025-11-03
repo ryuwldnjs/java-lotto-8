@@ -27,7 +27,7 @@ public class LottoController {
     public void run() {
         PurchaseAmount purchaseAmount = readPurchaseAmount();
         List<Lotto> lottos = generatorService.generate(purchaseAmount);
-        outputView.printLottos(convertToResponses(lottos));
+        outputView.printLottos(LottoResponse.from(lottos));
 
         WinningNumbers winningNumbers = readWinningNumbers();
         Map<LottoRank, Integer> statistics = calculateStatistics(lottos, winningNumbers);
@@ -57,12 +57,6 @@ public class LottoController {
                 System.out.println(e.getMessage());
             }
         }
-    }
-
-    private List<LottoResponse> convertToResponses(List<Lotto> lottos) {
-        return lottos.stream()
-                .map(lotto -> new LottoResponse(lotto.getNumbers()))
-                .toList();
     }
 
     private Map<LottoRank, Integer> calculateStatistics(List<Lotto> lottos, WinningNumbers winningNumbers) {
